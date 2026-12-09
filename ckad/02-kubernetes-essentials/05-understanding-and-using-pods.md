@@ -4,6 +4,14 @@ Bài học về khái niệm cơ bản nhất trong Kubernetes: **Pod**. Đây l
 tiên thuộc phạm vi **trực tiếp liên quan kỳ thi CKAD** — mọi ứng dụng
 Kubernetes đều chạy dưới dạng pod.
 
+> **Bài này giải quyết vấn đề gì trong Production?**
+>
+> | Vấn đề thực tế | Giải pháp trong bài |
+> |---|---|
+> | Không thể chạy container trần trên K8s | Đóng gói container vào **Pod** để gắn metadata (`nodeSelector`, `priority`) |
+> | Cần chạy nhiều container phối hợp (log, proxy) | Dùng **Multi-container Pod** (sidecar/init) dùng chung network & storage |
+> | Cần cô lập tài nguyên giữa các team/môi trường | Phân tách bằng **Namespace** |
+
 ## Lộ trình bài học
 
 1. Các lựa chọn để chạy ứng dụng Kubernetes
@@ -23,15 +31,8 @@ một instance của container đó.
 
 ### Thông thường không chạy pod trực tiếp
 
-- **Stateless application** → **Deployment**
-  - Stateless = ứng dụng **không nhớ gì** về connection trước đó của user —
-    mỗi request độc lập với request trước và sau. Web application thường stateless.
-  - Deployment bổ sung: **scalability** (chạy nhiều instance của ứng dụng) và
-    **zero-downtime application updates** dễ dàng.
-- **Stateful application** (vd: database) → **StatefulSet**
-  - Có thêm yêu cầu (additional requirements) → dùng phức tạp hơn Deployment.
-  - Cách dễ để tạo StatefulSet: **Helm Package Manager** (học ở phần sau của
-    khóa) — cài ứng dụng cùng toàn bộ dependencies cần thiết.
+- **Ứng dụng Stateless** nên chạy qua **Deployment**. Ứng dụng stateless không lưu trạng thái về các kết nối trước đó của người dùng, nên mỗi request đều độc lập. Deployment bổ sung khả năng mở rộng (**scalability**) và cập nhật không gián đoạn (**zero-downtime updates**).
+- **Ứng dụng Stateful** (ví dụ: database) nên chạy qua **StatefulSet**. Do có thêm các yêu cầu về lưu trữ và định danh ổn định, StatefulSet phức tạp hơn Deployment. Cách đơn giản để triển khai StatefulSet là dùng **Helm Package Manager** *(học ở phần sau của khóa)* để cài ứng dụng kèm toàn bộ dependencies cần thiết.
 
 | Resource | Dùng cho | Đặc điểm |
 |---|---|---|

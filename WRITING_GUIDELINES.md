@@ -18,10 +18,7 @@ chế, một mối quan hệ hoặc một cách áp dụng. Không viết chỉ 
   thành phần, lệnh hoặc property.
 - **Đi thẳng vào vấn đề** — không mở đầu bằng câu chung chung. Câu ngắn, **mỗi câu một ý**.
 - Tách câu khi một câu chứa ≥3 tầng thông tin (vd: định nghĩa + hệ quả + lý do học gộp chung).
-- Mũi tên `→` chỉ dùng cho **chuỗi quan hệ ngắn (tối đa 3 mắt xích)**. Cơ chế cần nhiều hơn
-  2 câu giải thích → viết thành đoạn văn. Phân biệt ngữ nghĩa: `→` cho nhân-quả, luồng
-  xử lý hoặc ánh xạ lựa chọn rõ ràng; quan hệ có **điều kiện/ngoại lệ** → viết thành câu;
-  dùng `≠` khi phân biệt hai khái niệm.
+- Mũi tên `→` chỉ dùng cho **luồng xử lý kỹ thuật ngắn (tối đa 3 mắt xích)**. Không dùng `=` thay cho "là" trong văn xuôi, và không lạm dụng `→` cho định nghĩa hay điều kiện lựa chọn — hãy viết thành câu hoàn chỉnh hoặc bảng *Khi nào dùng A vs B*. Cơ chế cần nhiều hơn 2 câu giải thích → viết thành đoạn văn. Phân biệt ngữ nghĩa: `→` cho nhân-quả, luồng xử lý rõ ràng; quan hệ có **điều kiện/ngoại lệ** → viết thành câu; dùng `≠` khi phân biệt hai khái niệm.
 - **Tiết kiệm từ nhấn mạnh** ("bản chất", "mấu chốt", "quan trọng nhất", "thực sự") — mỗi
   phần chỉ nhấn đúng trọng tâm, không lặp lại để giữ sức nhấn.
 - **Hạn chế từ tuyệt đối hóa** ("không bao giờ", "hoàn toàn", "chỉ") — dùng khi đúng kỹ thuật
@@ -36,6 +33,7 @@ chế, một mối quan hệ hoặc một cách áp dụng. Không viết chỉ 
 |---|---|
 | H1 | `# Bài N — Tên bài (tiếng Anh theo course)` |
 | Intro | 2–4 dòng: vị trí bài trong kỳ thi, nội dung chính |
+| Top-down Framing | 1 sơ đồ Mermaid hoặc bảng ngắn *"Bài này giải quyết vấn đề gì trong Production?"* ngay dưới Intro |
 | `## Lộ trình bài học` | Danh sách đánh số theo thứ tự video |
 | `## Phần N` | Theo thứ tự video — không sắp xếp lại theo chủ đề |
 | `### Demo` | Mỗi demo một subsection: lệnh + kết quả mong đợi |

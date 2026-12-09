@@ -17,6 +17,13 @@ và hai công cụ trực quan hóa policy.
   (NGINX → Flask → PostgreSQL) và test bằng Hubble
 - Làm quen hai công cụ trực quan hóa policy: **Cyclonus** và **Network Policy Editor**
 
+```mermaid
+flowchart LR
+    Ext["External Traffic\n(Ingress / NodePort / LB)"] --> Svc["Service\n(kube-proxy routing)"]
+    Svc --> CNI["CNI Plugin\n(Enforce NetworkPolicy)"]
+    CNI --> Pod["Pod\n(Flat Network, no NAT)"]
+```
+
 ## Phần 1 — Giao tiếp network trong Kubernetes
 
 ### Internal communications
